@@ -1,0 +1,49 @@
+@import "tailwindcss";
+*{
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    margin: 0;
+    min-width: 320px;
+    background: #ffffff;
+    color: #1f2937;
+}
+button,input,textarea{
+    font:inherit;
+}
+.partner-marquee {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+ black 10%,
+    black 90%,
+    transparent
+  );
+}
+.partner-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: partner-scroll 30s linear infinite;
+}
+.partner-marquee:hover .partner-track {
+  animation-play-state: paused;
+}
+@keyframes partner-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.75rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-track {
+    animation: none;
+  }
+}
