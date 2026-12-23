@@ -5,6 +5,7 @@ import helmet from 'helmet'
 import {rateLimit} from 'express-rate-limit'
 import MongoSanitize from 'express-mongo-sanitize'
 import connectDB from './Database/db.js'
+import jobRoutes from './Routes/jobRoutes.js'
 dotenv.config()
 const app = express()
 const port = process.env.PORT
@@ -17,6 +18,7 @@ app.use(cors({
 }
 ))
 app.use(express.json())
+
 app.use(express.urlencoded({extended:false}))
 app.use(MongoSanitize())
 const apiLimiter = rateLimit({
@@ -35,6 +37,7 @@ app.get('/api/health',(req,res)=>{
         message:'HireNGO API running ....',
     })
 })
+app.use('/api/jobs', jobRoutes)
 const startServer = async()=>{
     try{
         await connectDB()

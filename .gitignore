@@ -1,3 +1,5 @@
 node_moduls/
 .env
 .env.*
+build/
+.vite/
